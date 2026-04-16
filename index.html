@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: rgb(56, 56, 103);
+    }
+    .container {
+        width: 100%;
+        height: 100dvh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    input{
+        width: 255px;
+        height: 35px;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+        background-color: rgb(204, 204, 243);
+        border: none;
+        box-shadow:4px 4px;
+        border-radius: 2px;
+    }
+</style>
+<body>
+    <div class="container">
+            <input type="text" id="button" value="Lê Phương Quỳnh">
+    </div>
+</body>
+<script>
+    const input = document.getElementById("button")
+    const valkey =localStorage.getItem("Họ và tên :")
+    if(valkey){
+        input.value = valkey;
+    }
+    input.addEventListener("input", function () {
+        localStorage.setItem("Họ và tên :", input.value);
+        console.log("Đã lưu:", input.value);
+    })
+</script>
+</html>
